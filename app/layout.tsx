@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata } from 'next'
+import Script from 'next/script'
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -38,27 +39,32 @@ export const metadata: Metadata = {
   }
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
-  <html lang="en">
-    <body className="bg-ivory text-ink font-body antialiased">
-      <Script
-        src="https://pl30852481.effectivecpmnetwork.com/7a/77/c8/7a77c87943d029b7ca8d12128c29be74.js"
-        strategy="beforeInteractive"
-      />
-      <Script
-        src="https://pl30852481.effectivecpmnetwork.com/7a/77/c8/7a77c87943d029b7ca8d12128c29be74.js"
-        strategy="beforeInteractive"
+    <html lang="en">
+      <body className="bg-ivory text-ink font-body antialiased">
+        <Script
+          src="https://pl30852481.effectivecpmnetwork.com/7a/77/c8/7a77c87943d029b7ca8d12128c29be74.js"
+          strategy="beforeInteractive"
+        />
+
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-ink focus:text-ivory focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
+
         <Header />
+
         <main id="main-content">{children}</main>
+
         <Footer />
       </body>
     </html>
-  );
+  )
 }
