@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Native system font stacks — no network fetch required, so the site
+     never fails or falls back unexpectedly when Google Fonts is
+     unreachable. ui-serif resolves to each OS's best editorial serif
+     (New York on macOS/iOS, Georgia on Windows, Noto Serif on Android/Linux);
+     the sans stack does the same for UI text. */
+  --font-display: ui-serif, Georgia, Cambria, 'Iowan Old Style', 'Times New Roman', serif;
+  --font-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-meta: var(--font-body);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F5F1E8;
+  color: #1C1B19;
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Eyebrow / meta label */
+.eyebrow {
+  font-family: var(--font-meta);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Editorial underline-reveal link */
+.link-reveal {
+  position: relative;
+  display: inline-block;
+}
+.link-reveal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-reveal:hover::after,
+.link-reveal:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Image hover zoom, contained */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.045);
+}
+
+/* Fade-up reveal, triggered by JS adding .is-visible */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #A9822C;
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: #1C1B19;
+  color: #F5F1E8;
+}
+
+/* Thin hairline divider */
+.hr-hairline {
+  border-top: 1px solid #D9D2C2;
+}
+
+/* Horizontal scroll strip, hide scrollbar but keep function */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
